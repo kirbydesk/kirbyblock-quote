@@ -19,6 +19,23 @@
 				'extends' => 'pagewizard/fields/author',
 				'align'   => $cfg['fields']['align-author'],
 			],
+			// an image beside the quote (optional): the quote in a box over
+			// its edge (its look: Project Wizard › Quote › Design)
+			'image' => [
+				'extends' => 'pagewizard/fields/image',
+				'uploads' => 'pwImage',
+				'query'   => 'page.images.template("pwImage")',
+			],
+			'imagePosition' => [
+				'label'    => 'kirbyblock-quote.image-position',
+				'type'     => 'toggles',
+				'default'  => 'left',
+				'required' => true,
+				'options'  => [
+					['value' => 'left', 'text' => ['*' => 'kirbyblock-quote.image-position.left']],
+					['value' => 'right', 'text' => ['*' => 'kirbyblock-quote.image-position.right']],
+				],
+			],
 		],
 	]),
 ];

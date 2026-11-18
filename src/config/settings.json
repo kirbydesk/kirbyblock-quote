@@ -5,6 +5,50 @@
 		"grid": true,
 		"settings": true
 	},
+	"values": {
+		"items": {
+			"vars": {
+				"image-width": {
+					"label": "kirbyblock-quote.image-width",
+					"default": "45%",
+					"lg": "45%",
+					"xl": "45%",
+					"unit": "%",
+					"step": 1,
+					"min": 20,
+					"max": 80
+				},
+				"box-overlap": {
+					"label": "kirbyblock-quote.box-overlap",
+					"default": "4rem",
+					"lg": "4rem",
+					"xl": "4rem",
+					"unit": "rem",
+					"step": 0.5,
+					"min": 0,
+					"max": 20
+				},
+				"box-padding": {
+					"label": "kirbyblock-quote.box-padding",
+					"default": "2.5rem",
+					"lg": "2.5rem",
+					"xl": "2.5rem",
+					"unit": "rem",
+					"step": 0.25,
+					"min": 0,
+					"max": 8
+				},
+				"image-radius": {
+					"label": "kirbyblock-quote.image-radius",
+					"value": "0rem",
+					"unit": "rem",
+					"step": 0.05,
+					"min": 0,
+					"max": 4
+				}
+			}
+		}
+	},
 	"fields": {
 		"content": {
 			"quote": {
@@ -73,6 +117,25 @@
 			},
 			"radius-bottom-right": {
 				"default": false
+			},
+			"item-box-position": {
+				"label": "kirbyblock-quote.box-position",
+				"options": [
+					"top",
+					"middle",
+					"bottom"
+				],
+				"default": "middle"
+			},
+			"item-image-ratio": {
+				"label": "kirbyblock-quote.image-ratio",
+				"options": [
+					"original",
+					"3-4",
+					"4-5",
+					"1-1"
+				],
+				"default": "3-4"
 			}
 		},
 		"style": {

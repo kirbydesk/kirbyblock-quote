@@ -13,3 +13,69 @@ section[data-block="multicolumn"] {
 		}
 	}
 }
+/*-----------------------------------------------------------------------------
+	With an image: the image and the quote in a box over its edge, in the
+	block's background (Project Wizard → Quote › Design: the image's width,
+	the overlap, the box's padding and position, the image's ratio and
+	corners); phones: one below the other
+-----------------------------------------------------------------------------*/
+section[data-block="quote"]:has([data-quote-media]) {
+	/* (the box takes the block's background, through the grid) */
+	[data-layout="grid"],
+	[data-layout="grid-item"],
+	[data-quote-media],
+	[data-quote-box] {
+		background-color: inherit;
+	}
+}
+section[data-block="quote"] [data-quote-media] {
+	display: flex;
+	flex-direction: column;
+
+	[data-field="quote-image"] img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--pwquote-image-radius, 0);
+	}
+	&:not([data-ratio="original"]) [data-field="quote-image"] img {
+		object-fit: cover;
+	}
+	&[data-ratio="3-4"] [data-field="quote-image"] img { aspect-ratio: 3 / 4; }
+	&[data-ratio="4-5"] [data-field="quote-image"] img { aspect-ratio: 4 / 5; }
+	&[data-ratio="1-1"] [data-field="quote-image"] img { aspect-ratio: 1 / 1; }
+
+	[data-quote-box] {
+		padding-top: 1.5rem;
+	}
+}
+@media (min-width: 768px) {
+	section[data-block="quote"] [data-quote-media] {
+		display: grid;
+		grid-template-columns: var(--pwquote-image-width, 45%) minmax(0, 1fr);
+		align-items: center;
+
+		&[data-box-position="top"] { align-items: start; }
+		&[data-box-position="bottom"] { align-items: end; }
+
+		[data-quote-box] {
+			position: relative;
+			z-index: 1;
+			padding: var(--pwquote-box-padding, 2.5rem);
+			margin-left: calc(var(--pwquote-box-overlap, 4rem) * -1);
+		}
+
+		/* the image on the right: the box on the left, over its left edge */
+		&[data-image-position="right"] {
+			grid-template-columns: minmax(0, 1fr) var(--pwquote-image-width, 45%);
+
+			[data-field="quote-image"] { grid-column: 2; grid-row: 1; }
+			[data-quote-box] {
+				grid-column: 1;
+				grid-row: 1;
+				margin-left: 0;
+				margin-right: calc(var(--pwquote-box-overlap, 4rem) * -1);
+			}
+		}
+	}
+}
