@@ -30,7 +30,6 @@
 				'label'    => 'kirbyblock-quote.image-position',
 				'type'     => 'toggles',
 				'default'  => 'left',
-				'required' => true,
 				'options'  => [
 					['value' => 'left', 'text' => ['*' => 'kirbyblock-quote.image-position.left']],
 					['value' => 'right', 'text' => ['*' => 'kirbyblock-quote.image-position.right']],
